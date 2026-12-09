@@ -99,20 +99,16 @@ export const refreshAccessToken = (req: Request, res: Response) => {
 
 export const getCurrentUser = async (req: CustomRequest, res: Response) => {
   if (!req.user) {
-    return res.status(401).json({ message: "Authentication required." });
+    throw new CustomError("Authentication required.", 401);
   }
 
   const { userId } = req.user;
 
-  try {
-    const rows = await getUser(userId);
+  const rows = await getUser(userId);
 
-    if (rows?.length === 0) {
-      return res.status(404).json({ message: "User not found" });
-    }
-
-    return res.status(200).json(rows[0]);
-  } catch {
-    res.status(500).json({ error: "Internal server error!" });
+  if (!rows?.length) {
+    throw new CustomError("User not found.", 404);
   }
+
+  return res.status(200).json(rows[0]);
 }
