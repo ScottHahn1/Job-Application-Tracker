@@ -23,4 +23,13 @@ export const handlers = [
       { status: 200 }
     );
   }),
+
+  http.get(`${import.meta.env.VITE_API_URL}/api/users/me`, () => {
+    return HttpResponse.json(
+      {
+        "email": "example@email.com",
+        "id": 3
+      }
+    )
+  })
 ]
